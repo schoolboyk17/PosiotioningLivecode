@@ -4,6 +4,11 @@ header {
   color: white;
   text-align: center;
   padding: 10px;
+  position: sticky;
+  /* Keeps header stuck at the top when scrolling */
+  top: 0px;
+  z-index: 1;
+  /* Ensure header stays above other elements */
 }
 
 .caption {
@@ -17,8 +22,23 @@ header {
 
 p {
   width: 50vw;
+  /* Paragraph takes half the viewport width */
   font-size: 1.5rem;
 }
 
+/* This pseudo class(:hover) selects a span inside a nav that mouse hovers over */
+nav span:hover {
+  position: relative;
+  color: aqua;
+  top: 15px;
+}
 
-  
+.caption {
+  position: absolute;
+  bottom: 30px;
+}
+
+/* Making the parent container relative (non-static) to allow the caption to position itself within this container */
+.image-container {
+  position: relative;
+}
